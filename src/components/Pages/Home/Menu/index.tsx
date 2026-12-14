@@ -1,6 +1,6 @@
 "use client";
 // Libs
-import { cloneElement, useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 // Constants
 import { options } from "./options";
 
@@ -25,7 +25,7 @@ export default function Menu() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToSection = (anchor: string) => (e: React.MouseEvent) => {
+  const scrollToSection = (anchor: string) => (e: MouseEvent) => {
     e.preventDefault();
     const el = document.getElementById(anchor);
     el?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -41,6 +41,7 @@ export default function Menu() {
     >
       {options?.map((item) => {
         const isActive = activeSection === item.anchor;
+        const Icon = item.icon;
         return (
           <a
             key={item.id}
@@ -53,7 +54,7 @@ export default function Menu() {
               className="flex items-center justify-center w-10 h-10 rounded-xl border border-zinc-700/40 bg-zinc-800/40 transition-all duration-200 group-hover:border-accent/50 group-hover:bg-zinc-800/60"
               style={{ color: isActive ? accentColor : inactiveColor }}
             >
-              {cloneElement(item.icon, { size: 20 })}
+              <Icon size={20} />
             </span>
             <span className="text-sm font-medium opacity-0 max-w-0 overflow-hidden group-hover:opacity-100 group-hover:max-w-[120px] transition-all duration-300">
               {item.title}

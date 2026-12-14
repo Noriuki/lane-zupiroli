@@ -1,4 +1,6 @@
-interface ISectionProps extends React.HTMLAttributes<HTMLDivElement> {}
+import type { HTMLAttributes } from "react";
+
+type ISectionProps = HTMLAttributes<HTMLElement>;
 
 export default function Section(props: ISectionProps) {
   const { children, ...rest } = props;

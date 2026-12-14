@@ -9,7 +9,9 @@ export interface IDevToPost {
 }
 
 export async function getLatestPosts(username: string, perPage = 3, page = 1): Promise<IDevToPost[]> {
-  const res = await fetch(`${DEV_TO_API_BASE}/articles?username=${username}&per_page=${perPage}&page=${page}`, {
+  const params = new URLSearchParams({ username, per_page: String(perPage), page: String(page) });
+
+  const res = await fetch(`${DEV_TO_API_BASE}/articles?${params}`, {
     next: { revalidate: 3600 },
   });
 

@@ -1,17 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    images: {
-        domains: [
-            "media.dev.to",
-            "media2.dev.to",
-            "picsum.photos",
-            "skillicons.dev",
-            "res.cloudinary.com",
-            "avatars.githubusercontent.com",
-        ],
-        dangerouslyAllowSVG: true,
-        contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-    },
+  images: {
+    qualities: [75, 90],
+    remotePatterns: [
+      { protocol: "https", hostname: "media.dev.to" },
+      { protocol: "https", hostname: "media2.dev.to" },
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      { protocol: "https", hostname: "avatars.githubusercontent.com" },
+    ],
+  },
 };
 
 module.exports = nextConfig;

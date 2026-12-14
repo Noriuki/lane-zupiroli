@@ -3,16 +3,20 @@
 import FadeInOnView from "@/components/Common/FadeInOnView";
 import Title from "@/components/Common/Title";
 import Section from "@/components/Layout/Section";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import data from "./projects.json";
 
 const ITEMS_PER_PAGE = 3;
 const AUTOPLAY_MS = 5000;
 const DRAG_THRESHOLD_PX = 48;
 
+const projects = data.projects ?? [];
+const pageCount = Math.ceil(projects.length / ITEMS_PER_PAGE);
+
+const nextPage = (p: number) => (p + 1) % pageCount;
+const prevPage = (p: number) => (p - 1 + pageCount) % pageCount;
+
 export default function ProjectSection() {
-  const projects = data.projects ?? [];
-  const pageCount = Math.ceil(projects.length / ITEMS_PER_PAGE);
   const [page, setPage] = useState(0);
   const [paused, setPaused] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
@@ -22,21 +26,13 @@ export default function ProjectSection() {
   const startXRef = useRef(0);
   const suppressClickRef = useRef(false);
 
-  const goNext = useCallback(() => {
-    setPage((p) => (p + 1) % pageCount);
-  }, [pageCount]);
-
-  const goPrev = useCallback(() => {
-    setPage((p) => (p - 1 + pageCount) % pageCount);
-  }, [pageCount]);
-
   useEffect(() => {
     if (pageCount <= 1 || paused) return;
-    const id = window.setInterval(goNext, AUTOPLAY_MS);
+    const id = window.setInterval(() => setPage(nextPage), AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [pageCount, paused, goNext]);
+  }, [paused]);
 
-  const onPointerDown = (e: React.PointerEvent) => {
+  const onPointerDown = (e: PointerEvent) => {
     if (pageCount <= 1) return;
     draggingRef.current = true;
     setIsDragging(true);
@@ -46,7 +42,7 @@ export default function ProjectSection() {
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
-  const onPointerMove = (e: React.PointerEvent) => {
+  const onPointerMove = (e: PointerEvent) => {
     if (!draggingRef.current) return;
     setDragOffset(e.clientX - startXRef.current);
   };
@@ -63,21 +59,20 @@ export default function ProjectSection() {
       window.setTimeout(() => {
         suppressClickRef.current = false;
       }, 400);
-      if (dx > 0) goPrev();
-      else goNext();
+      setPage(dx > 0 ? prevPage : nextPage);
     }
 
     window.setTimeout(() => setPaused(false), 800);
   };
 
-  const onPointerUp = (e: React.PointerEvent) => {
+  const onPointerUp = (e: PointerEvent) => {
     if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
     endDrag(e.clientX);
   };
 
-  const onPointerCancel = (e: React.PointerEvent) => {
+  const onPointerCancel = (e: PointerEvent) => {
     draggingRef.current = false;
     setIsDragging(false);
     setDragOffset(0);
@@ -87,7 +82,7 @@ export default function ProjectSection() {
     }
   };
 
-  const onLinkClick = (e: React.MouseEvent) => {
+  const onLinkClick = (e: MouseEvent) => {
     if (suppressClickRef.current) {
       e.preventDefault();
       e.stopPropagation();

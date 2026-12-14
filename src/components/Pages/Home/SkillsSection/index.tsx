@@ -25,6 +25,7 @@ export default function SkillsSection() {
                     alt={skill.name}
                     width={32}
                     height={32}
+                    unoptimized
                     className="object-contain"
                   />
                 </div>

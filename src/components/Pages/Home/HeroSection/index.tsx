@@ -1,28 +1,24 @@
-"use client";
 // Components
 import SocialLinks from "@/components/Common/SocialLinks";
 import Section from "@/components/Layout/Section";
 import FadeInOnView from "@/components/Common/FadeInOnView";
 import Image from "next/image";
-// Services
-import { gql, useQuery } from "@apollo/client";
+
+const GITHUB_AVATAR_URL = "https://avatars.githubusercontent.com/u/43408440?v=4";
 
 export default function HeroSection() {
-  const { data } = useQuery(GET_PROFILE_AVATAR, {
-    variables: { username: "Noriuki" },
-  });
-
   return (
     <Section id="about">
       <FadeInOnView className="w-full max-w-2xl mx-auto text-center">
         <div className="flex justify-center">
           <div className="relative rounded-full overflow-hidden ring-2 ring-accent/70">
             <Image
-              height={0}
-              width={0}
+              priority
+              width={200}
+              height={200}
               alt="Lane Zupiroli"
-              src={data?.user?.avatarUrl || ""}
-              sizes="(max-width: 768px) 128px, 200px"
+              src={GITHUB_AVATAR_URL}
+              sizes="(max-width: 768px) 112px, 200px"
               className="w-28 h-28 md:w-[200px] md:h-[200px] rounded-full object-cover"
             />
           </div>
@@ -42,11 +38,3 @@ export default function HeroSection() {
     </Section>
   );
 }
-
-const GET_PROFILE_AVATAR = gql`
-  query GetPinnedRepos($username: String!) {
-    user(login: $username) {
-      avatarUrl
-    }
-  }
-`;

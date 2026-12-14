@@ -1,7 +1,6 @@
 // Next
-import { Metadata } from "next";
-// Providers
-import Providers from "./Providers";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 // Components
 import Footer from "@/components/Layout/Footer";
 // Fonts
@@ -25,15 +24,13 @@ const poppins = Poppins({
   weight: ["100", "300", "500", "700"],
 });
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html className={poppins.className} lang="pt-BR">
       <body className="text-zinc-100 antialiased">
         <div className="flex flex-wrap flex-col">
-          <Providers>
-            <main className="flex-1 flex flex-wrap">{children}</main>
-            <Footer />
-          </Providers>
+          <main className="flex-1 flex flex-wrap">{children}</main>
+          <Footer />
         </div>
       </body>
     </html>
