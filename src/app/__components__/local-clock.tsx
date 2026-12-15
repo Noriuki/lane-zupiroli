@@ -32,7 +32,7 @@ export default function LocalClock({ timeZone }: { timeZone: string }) {
     <div suppressHydrationWarning>
       <time className="block text-[2.75rem] font-light leading-none tabular-nums tracking-tight [font-variation-settings:'wdth'_112] sm:text-6xl md:text-7xl">
         {hours}
-        <span className="clock-colon">:</span>
+        <span className="clock-colon relative -top-[0.16em]">:</span>
         {minutes}
       </time>
       <p className="mt-2 min-h-5 text-sm first-letter:uppercase text-muted">{date}</p>
