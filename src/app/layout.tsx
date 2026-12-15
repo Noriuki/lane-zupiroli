@@ -1,38 +1,29 @@
-// Next
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-// Components
-import Footer from "@/components/Layout/Footer";
-// Fonts
-import { Poppins } from "next/font/google";
-// Styles
+import { Mona_Sans } from "next/font/google";
 import "@/styles/globals.css";
+
+const monaSans = Mona_Sans({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  display: "swap",
+  variable: "--font-sans",
+});
 
 export const metadata: Metadata = {
   title: "Lane Zupiroli",
-  description: "Full Stack Developer",
-  icons: {
-    icon: "/icons/app/favicon.png",
-    apple: "/icons/app/favicon.png",
-    shortcut: "/icons/app/favicon.png",
-  },
+  description: "Full stack developer. Aplicações web e mobile de ponta a ponta, da interface ao servidor.",
 };
 
-const poppins = Poppins({
-  display: "swap",
-  subsets: ["latin"],
-  weight: ["100", "300", "500", "700"],
-});
+export const viewport: Viewport = {
+  themeColor: "#0c0a12",
+  colorScheme: "dark",
+};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html className={poppins.className} lang="pt-BR">
-      <body className="text-zinc-100 antialiased">
-        <div className="flex flex-wrap flex-col">
-          <main className="flex-1 flex flex-wrap">{children}</main>
-          <Footer />
-        </div>
-      </body>
+    <html lang="pt-BR" className={monaSans.variable}>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

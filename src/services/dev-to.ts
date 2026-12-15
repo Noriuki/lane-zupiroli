@@ -5,7 +5,10 @@ export interface IDevToPost {
   url: string;
   title: string;
   description: string;
+  published_at: string;
+  tag_list: string[];
   cover_image: string | null;
+  reading_time_minutes: number;
 }
 
 export async function getLatestPosts(username: string, perPage = 3, page = 1): Promise<IDevToPost[]> {

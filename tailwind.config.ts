@@ -1,27 +1,32 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        accent: "#581c87",
-        "accent-light": "#7c3aed",
+        bg: "var(--bg)",
+        surface: "var(--surface)",
+        "surface-2": "var(--surface-2)",
+        line: "var(--line)",
+        text: "var(--text)",
+        muted: "var(--muted)",
+        accent: "var(--accent)",
+        "tone-violet": "var(--tone-violet)",
+        "tone-blue": "var(--tone-blue)",
+        "tone-pink": "var(--tone-pink)",
+        "tone-amber": "var(--tone-amber)",
+        "tone-emerald": "var(--tone-emerald)",
+        "tone-cyan": "var(--tone-cyan)",
       },
-      boxShadow: {
-        purple: "0 0 10px #581c87, 0 0 20px #581c87, 0 0 40px #581c87",
-        "accent-glow": "0 0 30px rgba(88, 28, 135, 0.4)",
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
-      animation: {
-        "fade-in-up": "fade-in-up 0.6s ease-out forwards",
+      maxWidth: {
+        page: "76rem",
       },
     },
   },
   plugins: [],
-  darkMode: "class",
 };
 export default config;

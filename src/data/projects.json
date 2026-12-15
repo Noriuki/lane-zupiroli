@@ -1,0 +1,44 @@
+[
+  {
+    "name": "CodeTrends",
+    "description": "Dashboard de tendências para desenvolvedores: repositórios em alta no GitHub, pacotes npm populares e destaques do ecossistema. Next.js, TypeScript, Tailwind e cache de APIs.",
+    "url": "https://github.com/Noriuki/code-trends",
+    "stack": ["Next.js", "TypeScript", "Tailwind"],
+    "tone": "blue"
+  },
+  {
+    "name": "GitHub Doctor",
+    "description": "Analisa repositórios GitHub e gera relatório de saúde: score, documentação, testes, CI/CD e dependências. Full-stack FastAPI + React (Vite).",
+    "url": "https://github.com/Noriuki/github-doctor",
+    "stack": ["FastAPI", "React", "Python"],
+    "tone": "emerald"
+  },
+  {
+    "name": "PrivacyRadar",
+    "description": "Assistente de privacidade LGPD: checklist para desenvolvedores e análise de contratos OpenAPI/GraphQL. FastAPI + React.",
+    "url": "https://github.com/Noriuki/privacy-radar",
+    "stack": ["FastAPI", "React", "LGPD"],
+    "tone": "cyan"
+  },
+  {
+    "name": "Prompt Lens",
+    "description": "Análise de prompts com cache e observabilidade: métricas, clareza, sugestões e rate limit. API FastAPI + interface React.",
+    "url": "https://github.com/Noriuki/prompt-lens",
+    "stack": ["FastAPI", "React", "LLM"],
+    "tone": "pink"
+  },
+  {
+    "name": "ScrumBot",
+    "description": "Bot de Discord para Planning Poker e cerimônias ágeis: sessões, user stories, votos ocultos e revelação. NestJS, PostgreSQL e TypeORM.",
+    "url": "https://github.com/Noriuki/scrum-bot",
+    "stack": ["NestJS", "Discord", "TypeScript"],
+    "tone": "amber"
+  },
+  {
+    "name": "StreamPulse",
+    "description": "Streaming e monitoramento de logs em tempo real com Node.js streams e WebSockets: pipeline, filtros, dashboard e CLI.",
+    "url": "https://github.com/Noriuki/stream-pulse",
+    "stack": ["Node.js", "WebSocket", "TypeScript"],
+    "tone": "violet"
+  }
+]
