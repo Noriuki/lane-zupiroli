@@ -49,19 +49,9 @@ export default async function Home() {
 
       {olderPosts.length > 0 ? (
         <>
-          <div className="mb-4 mt-14 flex flex-wrap items-baseline justify-between gap-4">
-            <h2 id="posts" className="text-3xl font-semibold tracking-tight md:text-4xl">
-              Posts
-            </h2>
-            <a
-              href="https://dev.to/noriuki"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted underline-offset-4 hover:text-text hover:underline"
-            >
-              Ver todos no Dev.to
-            </a>
-          </div>
+          <h2 id="posts" className="mb-4 mt-14 text-3xl font-semibold tracking-tight md:text-4xl">
+            Posts
+          </h2>
           <SpotlightGrid className="grid grid-cols-1">
             <PostList posts={olderPosts} index={7 + projects.length} />
           </SpotlightGrid>

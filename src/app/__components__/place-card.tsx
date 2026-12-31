@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { IPlace } from "@/services/weather";
 import Card from "./card";
+import { formatLocalClock } from "./format-local-clock";
 import LocalClock from "./local-clock";
 
 // Códigos WMO usados pela Open-Meteo.
@@ -45,7 +46,7 @@ export default function PlaceCard({ location, place }: { location: string | null
           </div>
         ) : null}
       </div>
-      <LocalClock timeZone={place.timeZone} />
+      <LocalClock timeZone={place.timeZone} initial={formatLocalClock(place.timeZone)} />
     </Card>
   );
 }
